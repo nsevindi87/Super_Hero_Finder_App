@@ -1,0 +1,241 @@
+@import '../../styles/variables.scss';
+
+.hero-detail-page {
+  padding: 32px 24px 80px;
+  position: relative;
+  overflow-x: hidden;
+
+  &::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(0,0,0,0.06), transparent 40%),
+      radial-gradient(circle at 80% 30%, rgba(0,0,0,0.04), transparent 45%);
+    z-index: -1;
+  }
+}
+
+.back-btn {
+  margin-bottom: 20px;
+  border: none;
+  background: none;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0.7;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.hero-detail-card {
+  display: flex;
+  gap: 36px;
+  max-width: 1100px;
+  margin: 0 auto;
+  align-items: flex-start;
+}
+
+.hero-detail-image-wrap {
+  flex-shrink: 0;
+}
+
+.hero-detail-image {
+  width: 360px;
+  border-radius: 24px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.25);
+}
+
+.hero-detail-info {
+  flex: 1;
+}
+
+.hero-detail-name {
+  font-size: 38px;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+
+.stats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 520px;
+}
+
+.stat-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-label {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.stat-value {
+  opacity: 0.6;
+}
+
+.stat-bar-bg {
+  width: 100%;
+  height: 12px;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.stat-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff9800, #ff3d00);
+  transition: width 500ms ease;
+}
+
+.hero-detail-bottom {
+  max-width: 1100px;
+  margin: 64px auto 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+}
+
+.hero-detail-block {
+  border-radius: 24px;
+  padding: 28px 30px;
+
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.92),
+      rgba(245, 246, 248, 0.92));
+  border: 1px solid rgba(0, 0, 0, 0.06);
+
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+
+  backdrop-filter: blur(8px);
+
+
+  transition: transform 200ms ease, box-shadow 200ms ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 14px 40px rgba(0, 0, 0, 0.10),
+      inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  }
+
+  h2 {
+    margin-bottom: 18px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+
+  p {
+    margin-bottom: 8px;
+    line-height: 1.6;
+    opacity: 0.9;
+  }
+}
+
+.hero-aliases-section {
+  margin-top: 24px;
+
+  h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    opacity: 0.8;
+  }
+}
+
+.hero-aliases-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hero-alias-chip {
+  border: none;
+  padding: 8px 14px;
+  border-radius: 999px;
+
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.95),
+      rgba(235, 235, 235, 0.95));
+
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: transform 150ms ease, box-shadow 150ms ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  }
+}
+
+.ui-warning-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+
+  background: rgba(17, 17, 17, 0.92);
+  color: rgba(255, 255, 255, 0.92);
+
+  padding: 14px 18px;
+  border-radius: 14px;
+
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow: 0 12px 34px rgba(0,0,0,0.30);
+
+  font-weight: 700;
+  font-size: 13px;
+
+  max-width: 360px;
+
+  animation: slideInUp 250ms ease;
+  z-index: 1001;
+}
+
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+@media (max-width: 900px) {
+  .hero-detail-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-detail-image {
+    width: 280px;
+  }
+
+  .stats-list {
+    margin: 0 auto;
+  }
+
+  .hero-detail-bottom {
+    grid-template-columns: 1fr;
+  }
+}

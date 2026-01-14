@@ -1,0 +1,65 @@
+@use "../../../styles/_variables.scss" as *;
+
+.app-header {
+  background-color: $color-white; 
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 25px; 
+  height: 60px; 
+  position: sticky; 
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+
+  .header-left,
+  .header-center,
+  .header-right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+
+  .header-left {
+    justify-content: flex-start;
+  }
+
+  .header-center {
+    justify-content: center;
+  }
+
+  .header-right {
+    justify-content: flex-end;
+  }
+
+  .burger-icon {
+    cursor: pointer;
+    color: $color-black;
+    transition: $transition-default;
+
+    &:hover {
+      opacity: 0.6;
+    }
+  }
+
+  .logo {
+    height: 48px;
+    width: auto;
+    object-fit: contain;
+    cursor: pointer;
+  }
+
+  .favorites-logo {
+    margin-top: 10px;
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    cursor: pointer;
+    transition: $transition-default;
+
+    &:hover {
+      opacity: 0.7;
+      transform: scale(1.05);
+    }
+  }
+}
